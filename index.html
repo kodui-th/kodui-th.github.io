@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kodui · ปุ่มและหน้า Login CSS ภาษาไทย พร้อมใช้งาน</title>
+<meta name="description" content="kodui ชุด UI สำเร็จรูปภาษาไทย: ปุ่ม CSS เรืองแสง ปุ่มบันทึกพร้อมสถานะ และหน้า Login กระจกฝ้า รองรับมือถือ ธีมมืด/สว่าง ดาวน์โหลดชุดตัวอย่างฟรี. Thai-ready HTML/CSS UI components.">
+<meta name="keywords" content="ปุ่ม CSS, หน้า Login HTML, UI ภาษาไทย, CSS button, login form, UI components, Thai">
+<link rel="canonical" href="https://kodui-th.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kodui">
+<meta property="og:title" content="kodui · ปุ่มและหน้า Login CSS ภาษาไทย">
+<meta property="og:description" content="ชุด UI สำเร็จรูปภาษาไทย ลองกดเล่นได้ทันที และดาวน์โหลดชุดตัวอย่างฟรี">
+<meta property="og:url" content="https://kodui-th.github.io/">
+<meta name="theme-color" content="#0b0d14">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"kodui Free Sample","description":"Thai-ready HTML/CSS UI components: aurora button, action button with loading state, glass login form.","programmingLanguage":["HTML","CSS","JavaScript"],"inLanguage":["th","en"],"url":"https://kodui-th.github.io/","author":{"@type":"Organization","name":"kodui"}}</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* 01 · Aurora Button — ขอบสีหมุน + แสงเรืองเมื่อชี้
+   เปลี่ยนสีได้ที่ตัวแปร --ui-a1 / --ui-a2 / --ui-a3 */
+.ui-aurora {
+  --ui-a1: #3ee6ff;
+  --ui-a2: #9b6bff;
+  --ui-a3: #ff5fa2;
+  --ui-surface: #141a2a;
+  --ui-surface-hover: #1c2338;
+  --ui-text: #f2f4fb;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: .85em 2.1em;
+  border: 0;
+  border-radius: 14px;
+  font: 600 1rem/1.4 "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  color: var(--ui-text);
+  background: transparent;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .35s ease;
+}
+
+/* วงสีหมุนอยู่ด้านหลัง */
+.ui-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  z-index: -2;
+  background: conic-gradient(from 0deg, var(--ui-a1), var(--ui-a2), var(--ui-a3), var(--ui-a1));
+  animation: ui-aurora-spin 3.5s linear infinite;
+}
+
+/* พื้นปุ่ม เว้นขอบ 2px ให้สีโผล่ */
+.ui-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: 12px;
+  background: var(--ui-surface);
+  transition: background .3s ease;
+}
+
+.ui-aurora:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 18px -2px color-mix(in srgb, var(--ui-a2) 70%, transparent),
+    0 0 42px -6px color-mix(in srgb, var(--ui-a1) 60%, transparent);
+}
+.ui-aurora:hover::after { background: var(--ui-surface-hover); }
+.ui-aurora:active { transform: translateY(0) scale(.97); }
+.ui-aurora:focus-visible { outline: 2px solid var(--ui-a1); outline-offset: 4px; }
+
+@keyframes ui-aurora-spin { to { transform: rotate(1turn); } }
+
+/* ธีมสว่าง: ตามระบบ หรือบังคับด้วย data-theme บน <html> */
+@media (prefers-color-scheme: light) {
+  .ui-aurora { --ui-surface: #ffffff; --ui-surface-hover: #f4f2ff; --ui-text: #1a1530; }
+}
+[data-theme="light"] .ui-aurora { --ui-surface: #ffffff; --ui-surface-hover: #f4f2ff; --ui-text: #1a1530; }
+[data-theme="dark"] .ui-aurora { --ui-surface: #141a2a; --ui-surface-hover: #1c2338; --ui-text: #f2f4fb; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-aurora::before { animation: none; }
+  .ui-aurora, .ui-aurora::after { transition: none; }
+}
+</style>
+<style>
+/* 02 · Action Button — คลื่นตอนกด + สถานะ กำลังบันทึก / บันทึกแล้ว
+   สถานะควบคุมด้วย data-state="loading" | "done" */
+.ui-action {
+  --ui-from: #7c5cff;
+  --ui-to: #ff5fa2;
+  --ui-ok: #16a34a;
+  --ui-on: #ffffff;
+
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  min-width: 11em;
+  padding: .85em 1.8em;
+  border: 0;
+  border-radius: 999px;
+  font: 600 1rem/1.4 "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  color: var(--ui-on);
+  background: linear-gradient(135deg, var(--ui-from), var(--ui-to));
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .3s ease, background .3s ease;
+}
+.ui-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--ui-to) 80%, transparent);
+}
+.ui-action:active { transform: scale(.97); }
+.ui-action:focus-visible { outline: 2px solid var(--ui-to); outline-offset: 4px; }
+
+.ui-action__ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .45);
+  transform: scale(0);
+  animation: ui-action-ripple .65s ease-out forwards;
+  pointer-events: none;
+}
+
+.ui-action__spinner {
+  display: none;
+  order: -1;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / .35);
+  border-top-color: #fff;
+  animation: ui-action-spin .7s linear infinite;
+}
+
+.ui-action[data-state="loading"] { cursor: progress; }
+.ui-action[data-state="loading"] .ui-action__spinner { display: inline-block; }
+.ui-action[data-state="done"] { background: var(--ui-ok); }
+
+@keyframes ui-action-ripple { to { transform: scale(1); opacity: 0; } }
+@keyframes ui-action-spin { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-action, .ui-action__ripple { transition: none; animation: none; }
+  .ui-action__spinner { animation-duration: 1.6s; }
+}
+</style>
+<style>
+/* 03 · Glass Login — กระจกฝ้า + ช่องกรอกแบบป้ายลอย + ตรวจข้อมูลภาษาไทย */
+.ui-login-scene {
+  --ui-blob-1: #9b6bff;
+  --ui-blob-2: #3ee6ff;
+  --ui-blob-3: #ff5fa2;
+  --ui-scene: #0e1120;
+
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  padding: 32px 16px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 22% 28%, var(--ui-blob-1) 0 90px, transparent 92px),
+    radial-gradient(circle at 80% 74%, var(--ui-blob-2) 0 72px, transparent 74px),
+    radial-gradient(circle at 72% 16%, var(--ui-blob-3) 0 42px, transparent 44px),
+    var(--ui-scene);
+}
+
+.ui-login {
+  --ui-glass: rgb(255 255 255 / .08);
+  --ui-glass-line: rgb(255 255 255 / .22);
+  --ui-input: rgb(11 13 20 / .45);
+  --ui-text: #f2f4fb;
+  --ui-muted: #b9c0d6;
+  --ui-accent: #3ee6ff;
+  --ui-on-accent: #06121a;
+  --ui-error: #ff7b7b;
+  --ui-ok: #4ade80;
+
+  width: min(360px, 100%);
+  padding: 30px 26px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--ui-glass-line);
+  background: var(--ui-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / .6);
+  color: var(--ui-text);
+  font: 400 15px/1.6 "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+}
+.ui-login__title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.4; }
+.ui-login__sub { margin: 2px 0 22px; color: var(--ui-muted); font-size: 14px; }
+
+.ui-field { position: relative; margin-bottom: 16px; }
+.ui-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px 64px 8px 14px; /* เว้นบนให้ป้าย และเผื่อสระ/วรรณยุกต์ไทย */
+  border: 1px solid var(--ui-glass-line);
+  border-radius: 12px;
+  background: var(--ui-input);
+  color: var(--ui-text);
+  font: inherit;
+  line-height: 1.5;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.ui-field label {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  color: var(--ui-muted);
+  pointer-events: none;
+  transition: top .2s ease, font-size .2s ease, color .2s ease;
+}
+.ui-field input:focus {
+  outline: none;
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 25%, transparent);
+}
+.ui-field input:focus + label,
+.ui-field input:not(:placeholder-shown) + label { top: 4px; font-size: 12px; color: var(--ui-accent); }
+
+.ui-field__toggle {
+  position: absolute;
+  right: 8px;
+  top: 10px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ui-muted);
+  font: 500 13px/1.4 "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  cursor: pointer;
+}
+.ui-field__toggle:hover { color: var(--ui-text); }
+.ui-field__error { display: block; min-height: 0; margin-top: 4px; color: var(--ui-error); font-size: 13px; }
+.ui-field__error:empty { margin: 0; }
+.ui-field input[aria-invalid="true"] { border-color: var(--ui-error); }
+
+.ui-login__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 18px;
+  font-size: 14px;
+  color: var(--ui-muted);
+}
+.ui-login__row a { color: var(--ui-accent); text-decoration: none; }
+.ui-login__row a:hover { text-decoration: underline; }
+.ui-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.ui-check input { accent-color: var(--ui-accent); width: 16px; height: 16px; }
+
+.ui-login__submit {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--ui-accent), color-mix(in srgb, var(--ui-accent) 60%, #fff));
+  color: var(--ui-on-accent);
+  font: 600 16px/1.4 "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  cursor: pointer;
+  transition: filter .2s ease, transform .15s ease;
+}
+.ui-login__submit:hover { filter: brightness(1.08); }
+.ui-login__submit:active { transform: scale(.98); }
+.ui-login :focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
+
+.ui-login__status { min-height: 1.6em; margin: 12px 0 0; text-align: center; font-size: 14px; }
+.ui-login__status[data-tone="ok"] { color: var(--ui-ok); }
+.ui-login__status[data-tone="error"] { color: var(--ui-error); }
+
+.ui-login.is-shaking { animation: ui-login-shake .4s; }
+@keyframes ui-login-shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* ธีมสว่าง */
+@media (prefers-color-scheme: light) {
+  .ui-login-scene { --ui-scene: #eef0fb; }
+  .ui-login {
+    --ui-glass: rgb(255 255 255 / .55); --ui-glass-line: rgb(255 255 255 / .9);
+    --ui-input: rgb(255 255 255 / .7); --ui-text: #1a1530; --ui-muted: #565b73;
+    --ui-accent: #0b8fb3; --ui-on-accent: #ffffff; --ui-error: #c62828; --ui-ok: #15803d;
+  }
+}
+[data-theme="light"] .ui-login-scene { --ui-scene: #eef0fb; }
+[data-theme="light"] .ui-login {
+  --ui-glass: rgb(255 255 255 / .55); --ui-glass-line: rgb(255 255 255 / .9);
+  --ui-input: rgb(255 255 255 / .7); --ui-text: #1a1530; --ui-muted: #565b73;
+  --ui-accent: #0b8fb3; --ui-on-accent: #ffffff; --ui-error: #c62828; --ui-ok: #15803d;
+}
+[data-theme="dark"] .ui-login-scene { --ui-scene: #0e1120; }
+[data-theme="dark"] .ui-login {
+  --ui-glass: rgb(255 255 255 / .08); --ui-glass-line: rgb(255 255 255 / .22);
+  --ui-input: rgb(11 13 20 / .45); --ui-text: #f2f4fb; --ui-muted: #b9c0d6;
+  --ui-accent: #3ee6ff; --ui-on-accent: #06121a; --ui-error: #ff7b7b; --ui-ok: #4ade80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-login *, .ui-login { transition: none !important; animation: none !important; }
+}
+</style>
+<style>
+/* Layout: dark stage, one bench per component; demo on top, file path + usage underneath */
+:root{
+  --bg:#0b0d14; --bench:#121624; --line:#252c40; --fg:#eef0f8; --muted:#9098b0; --accent:#3ee6ff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f6fb;--bench:#ffffff;--line:#e2e4ee;--fg:#16182a;--muted:#5d6380;--accent:#0b8fb3;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f5f6fb;--bench:#ffffff;--line:#e2e4ee;--fg:#16182a;--muted:#5d6380;--accent:#0b8fb3;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:920px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-block:44px 8px}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font:700 clamp(30px,5.5vw,46px)/1.1 var(--f-display);margin:6px 0 10px;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:60ch}
+.theme{font:500 13px var(--f-mono);color:var(--fg);background:var(--bench);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+.bench{background:var(--bench);border:1px solid var(--line);border-radius:18px;margin-top:24px;overflow:hidden}
+.bench-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.bench-head h2{font:600 20px/1.3 var(--f-display);margin:0}
+.bench-head p{margin:0;color:var(--muted);font-size:14px}
+.stage{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center;padding:44px 22px;min-height:180px}
+.stage.flush{padding:16px}
+.stage.flush .ui-login-scene{width:100%}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;padding:14px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.meta code{font:12.5px var(--f-mono);color:var(--fg);background:color-mix(in srgb,var(--fg) 7%,transparent);padding:2px 8px;border-radius:6px;overflow-wrap:anywhere}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">kodui · Free sample · ชุดตัวอย่างฟรี 3 ชิ้น</p>
+      <h1>ปุ่มและหน้า Login พร้อมใช้งานจริง</h1>
+      <p class="lead">รองรับภาษาไทย มือถือ ธีมมืดและสว่าง ลองชี้ กด และพิมพ์ได้เลย แต่ละชิ้นแยกโฟลเดอร์ไว้ คัดลอกไปใช้ได้ทันที<br>Thai-ready, responsive, dark and light. Each piece lives in its own folder.</p>
+    </div>
+    <button class="theme" id="theme" type="button">ธีม: ตามระบบ</button>
+  </header>
+
+  <section class="bench" aria-labelledby="h1b">
+    <div class="bench-head"><h2 id="h1b">01 · Aurora Button</h2><p>ขอบสีหมุน แสงเรืองเมื่อชี้</p></div>
+    <div class="stage">
+      <button class="ui-aurora" type="button">เริ่มต้นใช้งาน</button>
+      <button class="ui-aurora" type="button" style="--ui-a1:#facc15;--ui-a2:#fb7185;--ui-a3:#f97316">สมัครสมาชิก</button>
+    </div>
+    <div class="meta"><span>ไฟล์ <code>components/01-aurora-button/</code></span><span>เปลี่ยนสี <code>--ui-a1</code> <code>--ui-a2</code> <code>--ui-a3</code></span></div>
+  </section>
+
+  <section class="bench" aria-labelledby="h2b">
+    <div class="bench-head"><h2 id="h2b">02 · Action Button</h2><p>คลื่นตอนกด, กำลังบันทึก, บันทึกแล้ว</p></div>
+    <div class="stage">
+      <button class="ui-action" type="button" data-loading-text="กำลังบันทึก…" data-done-text="บันทึกแล้ว ✓">
+        <span class="ui-action__label">บันทึกข้อมูล</span><span class="ui-action__spinner" aria-hidden="true"></span>
+      </button>
+      <button class="ui-action" type="button" style="--ui-from:#0ea5e9;--ui-to:#6366f1" data-loading-text="กำลังส่ง…" data-done-text="ส่งแล้ว ✓">
+        <span class="ui-action__label">ส่งคำขออนุมัติ</span><span class="ui-action__spinner" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="meta"><span>ไฟล์ <code>components/02-action-button/</code></span><span>ข้อความ <code>data-loading-text</code> <code>data-done-text</code></span></div>
+  </section>
+
+  <section class="bench" aria-labelledby="h3b">
+    <div class="bench-head"><h2 id="h3b">03 · Glass Login</h2><p>ลองกด “เข้าสู่ระบบ” ตอนช่องว่าง</p></div>
+    <div class="stage flush">
+      <div class="ui-login-scene">
+        <form class="ui-login" novalidate>
+          <h2 class="ui-login__title">ยินดีต้อนรับกลับมา</h2>
+          <p class="ui-login__sub">เข้าสู่ระบบเพื่อดำเนินการต่อ</p>
+          <div class="ui-field">
+            <input id="ui-email" name="email" type="email" placeholder=" " autocomplete="email" required>
+            <label for="ui-email">อีเมล</label>
+            <small class="ui-field__error"></small>
+          </div>
+          <div class="ui-field">
+            <input id="ui-password" name="password" type="password" placeholder=" " autocomplete="current-password" required minlength="8">
+            <label for="ui-password">รหัสผ่าน</label>
+            <button type="button" class="ui-field__toggle" aria-label="แสดงรหัสผ่าน" aria-pressed="false">แสดง</button>
+            <small class="ui-field__error"></small>
+          </div>
+          <div class="ui-login__row">
+            <label class="ui-check"><input type="checkbox" id="ui-remember" name="remember"> จดจำฉันไว้</label>
+            <a href="#h3b">ลืมรหัสผ่าน?</a>
+          </div>
+          <button class="ui-login__submit" type="submit">เข้าสู่ระบบ</button>
+          <p class="ui-login__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="meta"><span>ไฟล์ <code>components/03-glass-login/</code></span><span>เชื่อม API ที่ <code>script.js</code></span></div>
+  </section>
+
+  <footer>© 2026 kodui · Free sample · ใช้ได้ทั้งงานส่วนตัวและงานลูกค้า ห้ามนำไปขายหรือแจกต่อในรูปแบบชุด UI ดูรายละเอียดใน LICENSE.txt</footer>
+</div>
+
+<script>
+/* 02 · Action Button
+   ใช้งานจริง: แทนที่ fakeRequest() ด้วยการเรียก API ของคุณ (fetch) */
+(function () {
+  const fakeRequest = () => new Promise(resolve => setTimeout(resolve, 1400));
+
+  document.querySelectorAll('.ui-action').forEach(btn => {
+    const label = btn.querySelector('.ui-action__label');
+    const idleText = label.textContent;
+
+    btn.addEventListener('click', async e => {
+      if (btn.dataset.state) return; // กันกดซ้ำระหว่างทำงาน
+
+      // คลื่นจากจุดที่คลิก (กดด้วยคีย์บอร์ด = กลางปุ่ม)
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) * 2;
+      const x = e.detail ? e.clientX - r.left : r.width / 2;
+      const y = e.detail ? e.clientY - r.top : r.height / 2;
+      const dot = document.createElement('span');
+      dot.className = 'ui-action__ripple';
+      dot.style.cssText = `width:${size}px;height:${size}px;left:${x - size / 2}px;top:${y - size / 2}px`;
+      btn.appendChild(dot);
+      setTimeout(() => dot.remove(), 650);
+
+      btn.dataset.state = 'loading';
+      btn.setAttribute('aria-busy', 'true');
+      label.textContent = btn.dataset.loadingText || 'กำลังบันทึก…';
+
+      try {
+        await fakeRequest();
+        btn.dataset.state = 'done';
+        label.textContent = btn.dataset.doneText || 'บันทึกแล้ว ✓';
+      } finally {
+        btn.removeAttribute('aria-busy');
+        setTimeout(() => { delete btn.dataset.state; label.textContent = idleText; }, 1800);
+      }
+    });
+  });
+})();
+</script>
+<script>
+/* 03 · Glass Login
+   ใช้งานจริง: แทนที่ส่วน "ตัวอย่าง" ด้วยการส่งข้อมูลไปยัง API ของคุณ */
+(function () {
+  const MSG = {
+    emailEmpty: 'กรุณากรอกอีเมล',
+    emailBad: 'รูปแบบอีเมลไม่ถูกต้อง เช่น name@company.com',
+    pwEmpty: 'กรุณากรอกรหัสผ่าน',
+    pwShort: 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร',
+    fix: 'กรุณาแก้ไขช่องที่ทำเครื่องหมายไว้',
+    ok: 'เข้าสู่ระบบสำเร็จ (ตัวอย่าง ไม่มีการส่งข้อมูลจริง)'
+  };
+
+  document.querySelectorAll('.ui-login').forEach(form => {
+    const email = form.querySelector('input[type="email"]');
+    const pw = form.querySelector('input[name="password"]');
+    const toggle = form.querySelector('.ui-field__toggle');
+    const status = form.querySelector('.ui-login__status');
+
+    const setError = (input, text) => {
+      const err = input.parentElement.querySelector('.ui-field__error');
+      err.textContent = text || '';
+      if (text) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    };
+
+    toggle.addEventListener('click', () => {
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      toggle.textContent = show ? 'ซ่อน' : 'แสดง';
+      toggle.setAttribute('aria-pressed', String(show));
+      toggle.setAttribute('aria-label', show ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน');
+    });
+
+    [email, pw].forEach(input => input.addEventListener('input', () => {
+      setError(input, '');
+      status.textContent = '';
+      status.removeAttribute('data-tone');
+    }));
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const ev = email.value.trim();
+      const emailErr = !ev ? MSG.emailEmpty : (/^\S+@\S+\.\S+$/.test(ev) ? '' : MSG.emailBad);
+      const pwErr = !pw.value ? MSG.pwEmpty : (pw.value.length < 8 ? MSG.pwShort : '');
+      setError(email, emailErr);
+      setError(pw, pwErr);
+
+      if (emailErr || pwErr) {
+        form.classList.remove('is-shaking');
+        void form.offsetWidth; // เริ่มแอนิเมชันใหม่
+        form.classList.add('is-shaking');
+        status.dataset.tone = 'error';
+        status.textContent = MSG.fix;
+        (emailErr ? email : pw).focus();
+        return;
+      }
+
+      // ตัวอย่าง: ใส่ fetch('/api/login', {...}) ตรงนี้
+      status.dataset.tone = 'ok';
+      status.textContent = MSG.ok;
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('theme'),root=document.documentElement;
+  var modes=['system','dark','light'],names={system:'ตามระบบ',dark:'มืด',light:'สว่าง'},i=0;
+  btn.addEventListener('click',function(){
+    i=(i+1)%modes.length;var m=modes[i];
+    if(m==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m);
+    btn.textContent='ธีม: '+names[m];
+  });
+})();
+</script>
+</body>
+</html>

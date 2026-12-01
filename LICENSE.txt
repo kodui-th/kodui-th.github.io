@@ -1,0 +1,37 @@
+kodui Free Sample License · สัญญาอนุญาตชุดตัวอย่างฟรี
+Copyright (c) 2026 kodui
+
+ภาษาไทย
+---------
+อนุญาตให้ "ผู้ใช้" นำส่วนประกอบในชุดนี้ไปใช้ได้ฟรี ดังนี้
+1. ใช้ในเว็บไซต์ แอป หรือระบบ ทั้งของตนเองและของลูกค้า โดยไม่จำกัดจำนวนโปรเจกต์
+2. แก้ไข ดัดแปลง และผสมกับงานของตนเองได้
+3. ใช้ในงานเชิงพาณิชย์ได้ เมื่อส่วนประกอบเป็นเพียงส่วนหนึ่งของผลงานปลายทาง
+
+ข้อห้าม
+1. ห้ามขาย แจก หรือเผยแพร่ต่อ ในรูปแบบชุด UI, Template, ไฟล์ต้นฉบับ หรือคลังส่วนประกอบ
+   ไม่ว่าจะแก้ไขแล้วหรือไม่
+2. ห้ามอ้างว่าเป็นผู้สร้างส่วนประกอบเหล่านี้
+
+ฟอนต์ IBM Plex Sans Thai เป็นของผู้พัฒนาฟอนต์ ใช้ภายใต้ SIL Open Font License ผ่าน Google Fonts
+ไม่ได้รวมอยู่ในสัญญานี้
+
+ส่วนประกอบในชุดนี้ให้ไว้ "ตามสภาพ" ผู้สร้างไม่รับผิดชอบความเสียหายใดๆ จากการใช้งาน
+
+English
+-------
+You may use the components in this pack free of charge to:
+1. Build websites, apps or systems for yourself or for clients, in unlimited projects.
+2. Modify them and combine them with your own work.
+3. Use them commercially, as long as they are part of a larger end product.
+
+You may not:
+1. Sell, give away or redistribute them as a UI kit, template, source files or component
+   library, modified or not.
+2. Claim to be the author of these components.
+
+The IBM Plex Sans Thai font belongs to its authors and is used under the SIL Open Font
+License via Google Fonts. It is not covered by this license.
+
+The components are provided "as is", without warranty of any kind. The author is not liable
+for any damages arising from their use.
