@@ -594,7 +594,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
 <script>
 (function(){
   /* ใส่ลิงก์ Gumroad ตรงนี้เมื่อพร้อม แล้วปุ่มดาวน์โหลดจะทำงานเอง */
-  var DOWNLOAD_URL = '';
+  var DOWNLOAD_URL = 'https://kodui.gumroad.com/l/rslymy';
   var link=document.getElementById('get-link'), note=document.getElementById('get-note');
   if(DOWNLOAD_URL){link.href=DOWNLOAD_URL;link.removeAttribute('aria-disabled');link.target='_blank';link.rel='noopener';note.hidden=true;}
   else{link.addEventListener('click',function(e){e.preventDefault();note.textContent='เปิดให้ดาวน์โหลดเร็วๆ นี้ ติดตาม kodui ไว้ก่อนได้เลย';});}
