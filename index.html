@@ -14,7 +14,7 @@
 <meta property="og:description" content="ชุด UI สำเร็จรูปภาษาไทย ลองกดเล่นได้ทันที และดาวน์โหลดชุดตัวอย่างฟรี">
 <meta property="og:url" content="https://kodui-th.github.io/">
 <meta name="theme-color" content="#f7f7fb">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"kodui Free Sample","description":"Thai-ready HTML/CSS UI components: aurora button, action button with loading state, glass login form.","programmingLanguage":["HTML","CSS","JavaScript"],"inLanguage":["th","en"],"url":"https://kodui-th.github.io/","author":{"@type":"Organization","name":"kodui"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"kodui Free Sample","description":"Thai-ready HTML/CSS UI components: aurora button, action button with loading state, glass login form.","programmingLanguage":["HTML","CSS","JavaScript"],"inLanguage":["th","en"],"url":"https://kodui-th.github.io/","author":{"@type":"Organization","name":"kodui","url":"https://kodui-th.github.io/","sameAs":["https://www.tiktok.com/@kodui_th","https://www.instagram.com/kodui_th","https://www.youtube.com/@kodui_th","https://kodui.gumroad.com","https://github.com/kodui-th"]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
@@ -381,6 +381,9 @@ h1{font-size:clamp(34px,6vw,56px);line-height:1.25;font-weight:700;letter-spacin
 .soon{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
 
 footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.social{display:flex;flex-wrap:wrap;gap:6px 18px}
+.social a{color:var(--fg);text-decoration:none;font-weight:500}
+.social a:hover{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:760px){
   .grid,.get{grid-template-columns:minmax(0,1fr)}
@@ -482,8 +485,13 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
   </main>
 
   <footer>
-    <span>© 2026 kodui</span>
-    <span>ห้ามนำไปขายหรือแจกต่อในรูปแบบชุด UI</span>
+    <span>© 2026 kodui · ห้ามนำไปขายหรือแจกต่อในรูปแบบชุด UI</span>
+    <nav class="social" aria-label="ติดตาม kodui">
+      <a href="https://www.tiktok.com/@kodui_th" target="_blank" rel="noopener me">TikTok</a>
+      <a href="https://www.instagram.com/kodui_th" target="_blank" rel="noopener me">Instagram</a>
+      <a href="https://www.youtube.com/@kodui_th" target="_blank" rel="noopener me">YouTube</a>
+      <a href="https://kodui.gumroad.com" target="_blank" rel="noopener me">Gumroad</a>
+    </nav>
   </footer>
 </div>
 <script>
